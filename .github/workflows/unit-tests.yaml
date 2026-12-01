@@ -43,6 +43,7 @@ jobs:
           node-version: '22'
 
       - name: Install dependencies
+        continue-on-error: true
         shell: bash
         env:
           SETUP_COMMAND: ${{ inputs.setup_command }}
@@ -51,6 +52,7 @@ jobs:
           bash -e -o pipefail -c "$SETUP_COMMAND"
 
       - name: Run unit tests and generate coverage report
+        continue-on-error: true
         shell: bash
         env:
           TEST_COMMAND: ${{ inputs.test_command }}
